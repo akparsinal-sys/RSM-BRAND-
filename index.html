@@ -1,0 +1,157 @@
+export default function RSMBrandWebsite() { const products = [ { name: 'Stylish Pink Hoodie', price: '₹1,299', image: 'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop', }, { name: 'Premium White Shoes', price: '₹2,499', image: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop', }, { name: 'Luxury Makeup Kit', price: '₹1,799', image: 'https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?q=80&w=1200&auto=format&fit=crop', }, ];
+
+return ( <div className="min-h-screen bg-pink-50 text-black font-sans"> {/* Header */} <header className="bg-pink-600 text-white px-6 py-5 flex justify-between items-center shadow-xl sticky top-0 z-50"> <h1 className="text-3xl font-bold tracking-wide">RSM BRAND COMPANY</h1> <nav className="hidden md:flex gap-6 text-lg"> <a href="#home" className="hover:text-pink-200">Home</a> <a href="#products" className="hover:text-pink-200">Products</a> <a href="#about" className="hover:text-pink-200">About</a> <a href="#contact" className="hover:text-pink-200">Contact</a> </nav> </header>
+
+{/* Hero Section */}
+  <section
+    id="home"
+    className="bg-gradient-to-r from-pink-500 via-pink-400 to-pink-700 text-white text-center py-24 px-6"
+  >
+    <h2 className="text-5xl md:text-7xl font-extrabold mb-6">
+      Fashion • Shoes • Makeup
+    </h2>
+    <p className="text-xl md:text-2xl mb-8 max-w-3xl mx-auto">
+      Welcome to RSM Brand Company — Your Fashion Destination.
+    </p>
+
+    <button className="bg-white text-pink-600 font-bold px-8 py-4 rounded-2xl shadow-2xl hover:scale-105 transition">
+      Shop Now
+    </button>
+  </section>
+
+  {/* Categories */}
+  <section className="py-16 px-6 bg-white">
+    <h2 className="text-4xl font-bold text-center text-pink-600 mb-12">
+      Shop Categories
+    </h2>
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      {[
+        {
+          title: 'Clothes',
+          image:
+            'https://images.unsplash.com/photo-1445205170230-053b83016050?q=80&w=1200&auto=format&fit=crop',
+        },
+        {
+          title: 'Shoes',
+          image:
+            'https://images.unsplash.com/photo-1549298916-b41d501d3772?q=80&w=1200&auto=format&fit=crop',
+        },
+        {
+          title: 'Makeup',
+          image:
+            'https://images.unsplash.com/photo-1596462502278-27bfdc403348?q=80&w=1200&auto=format&fit=crop',
+        },
+      ].map((category, index) => (
+        <div
+          key={index}
+          className="bg-pink-100 rounded-3xl overflow-hidden shadow-2xl hover:scale-105 transition"
+        >
+          <img
+            src={category.image}
+            alt={category.title}
+            className="h-72 w-full object-cover"
+          />
+          <div className="p-6 text-center">
+            <h3 className="text-3xl font-bold text-pink-700">
+              {category.title}
+            </h3>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* Products */}
+  <section id="products" className="py-16 px-6 bg-pink-50">
+    <h2 className="text-4xl font-bold text-center text-pink-700 mb-12">
+      Trending Products
+    </h2>
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+      {products.map((product, index) => (
+        <div
+          key={index}
+          className="bg-white rounded-3xl overflow-hidden shadow-2xl"
+        >
+          <img
+            src={product.image}
+            alt={product.name}
+            className="h-80 w-full object-cover"
+          />
+
+          <div className="p-6">
+            <h3 className="text-2xl font-bold mb-2 text-pink-700">
+              {product.name}
+            </h3>
+
+            <p className="text-xl font-semibold mb-5">{product.price}</p>
+
+            <div className="flex gap-4">
+              <button className="bg-pink-600 text-white px-5 py-3 rounded-xl w-full hover:bg-pink-700 transition">
+                Add to Cart
+              </button>
+
+              <button className="border-2 border-pink-600 text-pink-600 px-5 py-3 rounded-xl w-full hover:bg-pink-100 transition">
+                Buy Now
+              </button>
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  {/* About */}
+  <section id="about" className="py-16 px-6 bg-white text-center">
+    <h2 className="text-4xl font-bold text-pink-700 mb-8">
+      About RSM Brand Company
+    </h2>
+
+    <div className="max-w-4xl mx-auto text-lg leading-8 text-gray-700 space-y-6">
+      <p>
+        RSM Brand Company provides stylish fashion products, premium shoes,
+        and luxury makeup collections. Our mission is to deliver quality,
+        style, and confidence to every customer.
+      </p>
+
+      <div className="bg-pink-100 rounded-3xl p-8 shadow-xl">
+        <h3 className="text-3xl font-bold text-pink-700 mb-4">
+          CEO & Founder
+        </h3>
+
+        <p className="text-xl font-semibold text-black mb-3">
+          Mr. RSM
+        </p>
+
+        <p>
+          Experienced fashion entrepreneur with expertise in clothing,
+          premium shoes, and beauty products. Dedicated to building a
+          trusted fashion brand with modern style and quality products.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  {/* Contact */}
+  <section id="contact" className="py-16 px-6 bg-pink-600 text-white text-center">
+    <h2 className="text-4xl font-bold mb-8">Contact Us</h2>
+
+    <div className="space-y-4 text-lg">
+      <p>📍 Bhubaneswar, Odisha</p>
+      <p>📞 +91 00000 00000</p>
+      <p>📧 rsmbrandcompany@gmail.com</p>
+    </div>
+
+    <button className="mt-8 bg-white text-pink-600 font-bold px-8 py-4 rounded-2xl shadow-xl hover:scale-105 transition">
+      WhatsApp Order
+    </button>
+  </section>
+
+  {/* Footer */}
+  <footer className="bg-pink-900 text-pink-100 text-center py-5 text-sm">
+    © 2026 RSM Brand Company • All Rights Reserved
+  </footer>
+</div>
+
+); }
